@@ -1,3 +1,4 @@
+// Membuat Table
 const STORAGE_KEY = "siplay_data_layanan";
 
 const tableBody = document.getElementById("tableBody");
