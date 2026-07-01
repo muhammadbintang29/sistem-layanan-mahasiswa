@@ -1,15 +1,4 @@
-/**
- * script.js
- * =========================================================
- * Menangani logika halaman Input Data (index.html):
- *   - Validasi form
- *   - Penyimpanan data ke Local Storage
- *   - Menampilkan notifikasi toast
- *   - Redirect ke halaman tabel data setelah simpan
- *   - Hamburger menu (mobile)
- *   - Counter karakter textarea
- * =========================================================
- */
+
 
 // ── Konstanta kunci Local Storage ──────────────────────────
 const STORAGE_KEY = 'siplay_data_layanan';
@@ -28,10 +17,7 @@ const navMenu        = document.getElementById('navMenu');
 const toastContainer = document.getElementById('toastContainer');
 
 // ── Hamburger Menu (Mobile Navigation) ─────────────────────
-/**
- * Toggle menu mobile saat hamburger diklik.
- * Kelas 'open' ditambahkan/dihapus dari <ul id="navMenu">.
- */
+
 hamburgerBtn.addEventListener('click', function () {
   navMenu.classList.toggle('open');
 });
@@ -44,10 +30,6 @@ document.addEventListener('click', function (e) {
 });
 
 // ── Character Counter pada Textarea Keterangan ─────────────
-/**
- * Menampilkan hitungan karakter yang sudah diketik
- * secara real-time di bawah textarea.
- */
 textKeterangan.addEventListener('input', function () {
   const jumlah = textKeterangan.value.length;
   charCountEl.textContent = `${jumlah} / 500 karakter`;
@@ -59,7 +41,7 @@ textKeterangan.addEventListener('input', function () {
 // ── Fungsi: Validasi Form ───────────────────────────────────
 /**
  * Memeriksa seluruh field form.
- * @returns {Object} { valid: boolean, pesan: string }
+ * @returns {Object} 
  */
 function validasiForm() {
   const nama      = inputNama.value.trim();
@@ -92,8 +74,6 @@ function validasiForm() {
 
 // ── Fungsi: Simpan Data ke Local Storage ───────────────────
 /**
- * Mengambil data dari form, membungkusnya menjadi objek,
- * lalu menyimpannya ke Local Storage sebagai array JSON.
  * @returns {void}
  */
 function simpanData() {
@@ -123,7 +103,6 @@ function simpanData() {
 
 // ── Fungsi: Ambil Semua Data dari Local Storage ─────────────
 /**
- * Mengambil dan mem-parse array data dari Local Storage.
  * @returns {Array} Array objek data layanan
  */
 function ambilSemuaData() {
@@ -132,9 +111,6 @@ function ambilSemuaData() {
 }
 
 // ── Fungsi: Reset Form ──────────────────────────────────────
-/**
- * Mengosongkan seluruh field form dan mereset counter karakter.
- */
 function resetForm() {
   formLayanan.reset();
   charCountEl.textContent  = '0 / 500 karakter';
@@ -172,12 +148,7 @@ function tampilkanToast(pesan, tipe = 'success', durasi = 3000) {
 }
 
 // ── Event: Klik Tombol Simpan ───────────────────────────────
-/**
- * Handler utama untuk menyimpan data:
- * 1. Validasi form
- * 2. Jika tidak valid → tampilkan alert + toast error
- * 3. Jika valid → simpan ke LS → toast sukses → redirect
- */
+
 btnSimpan.addEventListener('click', function () {
   const hasil = validasiForm();
 
