@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tabel Data – Sistem Pendataan Layanan Mahasiswa</title>
+  <!-- Google Fonts: Poppins -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <!-- Stylesheet Utama -->
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+
+  <!-- ===================== NAVBAR ===================== -->
+  <nav class="navbar">
+    <div class="navbar-inner">
+      <!-- Brand / Logo -->
+      <a href="index.html" class="navbar-brand">
+        <div class="brand-icon">🎓</div>
+        <div class="brand-text">
+          SIPLAY
+          <span class="brand-sub">Layanan Mahasiswa</span>
+        </div>
+      </a>
+
+      <!-- Hamburger (mobile) -->
+      <button class="hamburger" id="hamburgerBtn" aria-label="Toggle menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <!-- Menu Links -->
+      <ul class="navbar-nav" id="navMenu">
+        <li><a href="index.html"><i class="fa-solid fa-pen-to-square"></i> Input Data</a></li>
+        <li><a href="data.html" class="active"><i class="fa-solid fa-table-list"></i> Tabel Data</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ===================== PAGE HERO ===================== -->
+  <div class="page-hero">
+    <div class="page-hero-inner">
+      <div class="breadcrumb">
+        <i class="fa-solid fa-house fa-xs"></i>
+        <a href="index.html">Beranda</a>
+        <span class="sep">/</span>
+        <span>Tabel Data</span>
+      </div>
+      <h1><i class="fa-solid fa-database" style="color: var(--primary-blue); margin-right: 8px;"></i>Data Layanan Mahasiswa</h1>
+      <p>Seluruh data layanan yang telah didaftarkan ditampilkan di sini.</p>
+    </div>
+  </div>
+
+  <!-- ===================== MAIN CONTENT ===================== -->
+  <main class="main-content">
+
+    <!-- Statistik Ringkasan -->
+    <div class="stats-bar" id="statsBar">
+      <div class="stat-card">
+        <div class="stat-icon blue">📊</div>
+        <div>
+          <div class="stat-value" id="statTotal">0</div>
+          <div class="stat-label">Total Data</div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon purple">📚</div>
+        <div>
+          <div class="stat-value" id="statKonsultasi">0</div>
+          <div class="stat-label">Konsultasi Akademik</div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon green">📄</div>
+        <div>
+          <div class="stat-value" id="statSurat">0</div>
+          <div class="stat-label">Surat & Legalisir</div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon orange">💬</div>
+        <div>
+          <div class="stat-value" id="statLainnya">0</div>
+          <div class="stat-label">Bimbingan & Lainnya</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card Tabel Data -->
+    <div class="card">
+
+      <!-- Card Header -->
+      <div class="card-header">
+        <div class="card-header-left">
+          <div class="card-icon">🗂️</div>
+          <div>
+            <div class="card-title">Daftar Data Layanan</div>
+            <div class="card-subtitle" id="dataCountLabel">Memuat data...</div>
+          </div>
+        </div>
+
+        <!-- Aksi di header: Search + Hapus Semua + Tambah -->
+        <div style="display:flex; gap: 0.75rem; align-items: center; flex-wrap: wrap;">
+          <!-- Search Bar -->
+          <div class="search-bar">
+            <i class="fa-solid fa-magnifying-glass search-icon"></i>
+            <input
+              type="text"
+              id="searchInput"
+              class="form-control"
+              placeholder="Cari nama / NIM..."
+            />
+          </div>
+
+          <!-- Tombol Hapus Semua -->
+          <button class="btn btn-danger btn-sm" id="btnHapusSemua">
+            <i class="fa-solid fa-trash-can"></i>
+            Hapus Semua
+          </button>
+
+          <!-- Tombol Tambah Data (ke form) -->
+          <a href="index.html" class="btn btn-primary btn-sm">
+            <i class="fa-solid fa-plus"></i>
+            Tambah Data
+          </a>
+        </div>
+      </div>
+
+      <!-- Card Body - Tabel -->
+      <div class="card-body" style="padding: 0;">
+
+        <!-- Wrapper tabel responsive -->
+        <div class="table-wrapper" id="tableWrapper">
+          <table class="data-table" id="dataTable">
+            <thead>
+              <tr>
+                <th>No</th>
+                <th>Nama Mahasiswa</th>
+                <th>NIM</th>
+                <th>Jenis Layanan</th>
+                <th>Keterangan</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="tableBody">
+              <!-- Diisi dinamis oleh table.js -->
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Empty State (tampil jika data kosong) -->
+        <div class="empty-state" id="emptyState" style="display: none;">
+          <div class="empty-icon">📭</div>
+          <h3>Belum Ada Data</h3>
+          <p>Belum ada data layanan yang terdaftar.<br/>Tambahkan data baru melalui halaman Input Data.</p>
+          <a href="index.html" class="btn btn-primary">
+            <i class="fa-solid fa-plus"></i>
+            Tambah Data Pertama
+          </a>
+        </div>
+
+      </div><!-- /card-body -->
+    </div><!-- /card -->
+
+  </main>
+
+  <!-- ===================== TOAST CONTAINER ===================== -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- ===================== MODAL KONFIRMASI HAPUS SATU ===================== -->
+  <div class="modal-overlay" id="modalHapusSatu">
+    <div class="modal">
+      <div class="modal-icon">🗑️</div>
+      <h3>Hapus Data?</h3>
+      <p id="modalHapusSatuText">Apakah Anda yakin ingin menghapus data ini? Tindakan ini tidak dapat dibatalkan.</p>
+      <div class="modal-actions">
+        <button class="btn btn-secondary" id="btnBatalSatu">
+          <i class="fa-solid fa-xmark"></i> Batal
+        </button>
+        <button class="btn btn-danger" id="btnKonfirmasiHapusSatu">
+          <i class="fa-solid fa-trash"></i> Hapus
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== MODAL KONFIRMASI HAPUS SEMUA ===================== -->
+  <div class="modal-overlay" id="modalHapusSemua">
+    <div class="modal">
+      <div class="modal-icon">⚠️</div>
+      <h3>Hapus Semua Data?</h3>
+      <p>Seluruh data layanan mahasiswa akan dihapus permanen. Apakah Anda benar-benar yakin?</p>
+      <div class="modal-actions">
+        <button class="btn btn-secondary" id="btnBatalSemua">
+          <i class="fa-solid fa-xmark"></i> Batal
+        </button>
+        <button class="btn btn-danger" id="btnKonfirmasiHapusSemua">
+          <i class="fa-solid fa-trash-can"></i> Hapus Semua
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <p>© 2025 <span>SIPLAY</span> – Sistem Pendataan Layanan Mahasiswa</p>
+      <p>Dikembangkan dengan ❤️ menggunakan HTML, CSS & JavaScript</p>
+    </div>
+  </footer>
+
+  <!-- Script Tabel Data -->
+  <script src="/table.js"></script>
+
+</body>
+</html>

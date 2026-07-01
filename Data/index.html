@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Website Input Data Kampus Mahasiswa</title>
+
+  <!-- Google Fonts: Poppins -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <!-- Stylesheet Utama -->
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+
+  <!-- ===================== NAVBAR ===================== -->
+  <nav class="navbar">
+    <div class="navbar-inner">
+      <!-- Brand / Logo -->
+      <a href="index.html" class="navbar-brand">
+        <div class="brand-icon">🎓</div>
+        <div class="brand-text">
+          SIBintang
+          <span class="brand-sub">Layanan Mahasiswa</span>
+        </div>
+      </a>
+
+      <!-- Hamburger (mobile) -->
+      <button class="hamburger" id="hamburgerBtn" aria-label="Toggle menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <!-- Menu Links -->
+      <ul class="navbar-nav" id="navMenu">
+        <li><a href="index.html" class="active"><i class="fa-solid fa-pen-to-square"></i> Input Data</a></li>
+        <li><a href="data.html"><i class="fa-solid fa-table-list"></i> Tabel Data</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ===================== PAGE HERO ===================== -->
+  <div class="page-hero">
+    <div class="page-hero-inner">
+      <div class="breadcrumb">
+        <i class="fa-solid fa-house fa-xs"></i>
+        <a href="index.html">Beranda</a>
+        <span class="sep">/</span>
+        <span>Input Data</span>
+      </div>
+      <h1><i class="fa-solid fa-circle-plus" style="color:blue; margin-right: 8px;"></i>Input Data Layanan</h1>
+      <p>Isi formulir berikut untuk mengajukan layanan mahasiswa.</p>
+    </div>
+  </div>
+
+  <!-- ===================== MAIN CONTENT ===================== -->
+  <main class="main-content">
+    <div class="card" style="max-width: 720px; margin: 0 auto;">
+
+      <!-- Card Header -->
+      <div class="card-header">
+        <div class="card-header-left">
+          <div class="card-icon">📋</div>
+          <div>
+            <div class="card-title">Formulir Pengajuan Layanan</div>
+            <div class="card-subtitle">Semua field bertanda <span style="color:var(--danger);">*</span> wajib diisi</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card Body - Form -->
+      <div class="card-body">
+        <form id="formLayanan" novalidate>
+
+          <!-- Baris 1: Nama & NIM -->
+          <div class="form-row">
+            <!-- Nama -->
+            <div class="form-group">
+              <label class="form-label" for="nama">
+                <i class="fa-solid fa-user fa-xs" style="color: var(--primary-blue);"></i>
+                Nama Mahasiswa <span class="required">*</span>
+              </label>
+              <input
+                type="text"
+                id="nama"
+                class="form-control"
+                placeholder="Masukkan nama lengkap"
+                autocomplete="name"
+                maxlength="100"
+              />
+              <div class="form-hint">Nama sesuai kartu mahasiswa</div>
+            </div>
+
+            <!-- NIM -->
+            <div class="form-group">
+              <label class="form-label" for="nim">
+                <i class="fa-solid fa-id-card fa-xs" style="color: var(--primary-blue);"></i>
+                NIM <span class="required">*</span>
+              </label>
+              <input
+                type="text"
+                id="nim"
+                class="form-control"
+                placeholder="Contoh: 2024001234"
+                maxlength="20"
+              />
+              <div class="form-hint">Nomor Induk Mahasiswa</div>
+            </div>
+          </div>
+
+          <!-- Baris 2: Jenis Layanan -->
+          <div class="form-group">
+            <label class="form-label" for="jenisLayanan">
+              <i class="fa-solid fa-list-check fa-xs" style="color: var(--primary-blue);"></i>
+              Jenis Layanan <span class="required">*</span>
+            </label>
+            <div class="select-wrapper">
+              <select id="jenisLayanan" class="form-control">
+                <option value="">— Pilih Jenis Layanan —</option>
+                <option value="Konsultasi Akademik">📚 Konsultasi Akademik</option>
+                <option value="Surat Aktif Kuliah">📄 Surat Aktif Kuliah</option>
+                <option value="Legalisir">🔏 Legalisir</option>
+                <option value="Bimbingan">💬 Bimbingan</option>
+                <option value="Lainnya">📌 Lainnya</option>
+              </select>
+            </div>
+            <div class="form-hint">Pilih layanan yang sesuai dengan kebutuhan Anda</div>
+          </div>
+
+          <!-- Baris 3: Keterangan -->
+          <div class="form-group">
+            <label class="form-label" for="keterangan">
+              <i class="fa-solid fa-comment-dots fa-xs" style="color: var(--primary-blue);"></i>
+              Keterangan <span class="required">*</span>
+            </label>
+            <textarea
+              id="keterangan"
+              class="form-control"
+              placeholder="Tuliskan keterangan atau keperluan Anda secara singkat..."
+              rows="4"
+              maxlength="500"
+            ></textarea>
+            <div class="form-hint" id="charCount">0 / 500 karakter</div>
+          </div>
+
+          <!-- Form Actions -->
+          <div class="form-actions">
+            <!-- Tombol Simpan -->
+            <button type="button" class="btn btn-primary" id="btnSimpan">
+              <i class="fa-solid fa-floppy-disk"></i>
+              Simpan Data
+            </button>
+            <!-- Tombol Reset -->
+            <button type="button" class="btn btn-secondary" id="btnReset">
+              <i class="fa-solid fa-rotate-left"></i>
+              Bersihkan Form
+            </button>
+            <!-- Link ke Tabel Data -->
+            <a href="data.html" class="btn btn-outline" style="margin-left: auto;">
+              <i class="fa-solid fa-table-list"></i>
+              Lihat Data
+            </a>
+          </div>
+
+        </form>
+      </div><!-- /card-body -->
+    </div><!-- /card -->
+
+    <!-- Info panel kecil -->
+    <div style="max-width: 720px; margin: 1.25rem auto 0; display: flex; gap: 1rem; flex-wrap: wrap;">
+      <div style="flex:1; background: var(--primary-light); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 1rem 1.25rem; font-size:0.82rem; color: var(--primary-dark);">
+        <strong><i class="fa-solid fa-circle-info"></i> Informasi</strong>
+        <p style="margin-top:4px; color: var(--text-mid);">Data yang dimasukkan akan tersimpan di perangkat Anda dan dapat dilihat di halaman Tabel Data.</p>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- ===================== TOAST CONTAINER ===================== -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <p>© 2025 <span>SIPLAY</span> – Sistem Pendataan Layanan Mahasiswa</p>
+      <p>Dikembangkan dengan ❤️ menggunakan HTML, CSS & JavaScript</p>
+    </div>
+  </footer>
+
+  <!-- Script Utama (Form) -->
+  <script src="/script.js"></script>
+
+</body>
+</html>
